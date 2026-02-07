@@ -1,0 +1,27 @@
+# Default configuration for 4-bit QLoRA inference
+# See README.md for parameter descriptions
+
+model:
+  model_id: "facebook/opt-350m"       # HuggingFace model ID or local path
+  torch_dtype: "bfloat16"             # Dtype for non-quantized params (embeddings, layernorms)
+  device_map: "auto"                  # Device placement strategy: "auto", "cpu", "cuda:0", etc.
+  trust_remote_code: false            # Whether to trust remote code in model repos
+
+quantization:
+  load_in_4bit: true                  # Enable 4-bit quantization
+  bnb_4bit_quant_type: "nf4"          # Quantization type: "nf4" (recommended) or "fp4"
+  bnb_4bit_compute_dtype: "bfloat16"  # Compute dtype for dequantized matmul: bfloat16, float16, float32
+  bnb_4bit_use_double_quant: true     # Nested quantization for extra memory savings
+
+generation:
+  max_new_tokens: 128                 # Maximum number of tokens to generate
+  temperature: 0.7                    # Sampling temperature (higher = more creative)
+  top_p: 0.9                          # Nucleus sampling probability threshold
+  top_k: 50                           # Top-k sampling parameter
+  do_sample: true                     # Enable sampling (false = greedy decoding)
+  repetition_penalty: 1.1             # Penalty for repeated tokens
+
+prompts:
+  - "Explain quantum computing in simple terms."
+  - "Write a short poem about artificial intelligence."
+  - "What are the main benefits of renewable energy?"

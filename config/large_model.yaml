@@ -1,0 +1,25 @@
+# Configuration for large models (7B+ parameters)
+# Requires GPU with sufficient VRAM (>=8GB for 7B models in 4-bit)
+
+model:
+  model_id: "meta-llama/Llama-2-7b-chat-hf"
+  torch_dtype: "bfloat16"
+  device_map: "auto"
+  trust_remote_code: false
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_use_double_quant: true
+
+generation:
+  max_new_tokens: 256
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 50
+  do_sample: true
+  repetition_penalty: 1.1
+
+prompts:
+  - "Explain the theory of relativity to a high school student."
